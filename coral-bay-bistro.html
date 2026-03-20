@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coral Bay Bistro – Pondicherry</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --coral: #E8715A;
+      --sand: #F5EFE6;
+      --deep: #1C2B2D;
+      --mist: #9EB5B8;
+      --warm: #C9A97A;
+      --white: #FDFAF7;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--deep);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 4rem;
+      background: rgba(253,250,247,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,185,170,0.25);
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--deep);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--coral); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.4rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--deep);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover { opacity: 1; color: var(--coral); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4rem 6rem 4rem;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 28px; height: 1px;
+      background: var(--coral);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--deep);
+      margin-bottom: 1.6rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--coral);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--deep);
+      opacity: 0.65;
+      max-width: 380px;
+      margin-bottom: 2.6rem;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--coral);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+      width: fit-content;
+    }
+
+    .hero-cta:hover { background: #d45d48; transform: translateY(-2px); }
+
+    .hero-cta svg { width: 16px; transition: transform 0.2s; }
+    .hero-cta:hover svg { transform: translateX(4px); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 1.2s 0.2s ease both;
+    }
+
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(232,113,90,0.12) 0%, rgba(28,43,45,0.08) 100%);
+      z-index: 1;
+    }
+
+    .hero-img-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.85);
+    }
+
+    /* Decorative SVG wave overlay */
+    .hero-right .wave-overlay {
+      position: absolute;
+      left: -1px; top: 0; bottom: 0;
+      width: 80px;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 3rem;
+      right: 3rem;
+      z-index: 3;
+      background: var(--white);
+      padding: 1.2rem 1.6rem;
+      border-left: 3px solid var(--coral);
+      animation: fadeUp 1s 0.7s ease both;
+    }
+
+    .hero-badge p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--deep);
+    }
+
+    .hero-badge span {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--mist);
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: var(--sand);
+      overflow: hidden;
+    }
+
+    .about-visual {
+      position: relative;
+      min-height: 520px;
+      overflow: hidden;
+    }
+
+    .about-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.9);
+      transition: transform 0.6s ease;
+    }
+
+    .about-visual:hover img { transform: scale(1.04); }
+
+    .about-visual .accent-box {
+      position: absolute;
+      top: 2.5rem;
+      right: -1px;
+      background: var(--coral);
+      color: #fff;
+      padding: 1rem 1.4rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+
+    .about-content {
+      padding: 5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 28px; height: 1px;
+      background: var(--coral);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 1.6rem;
+      color: var(--deep);
+    }
+
+    .section-title em { font-style: italic; color: var(--coral); }
+
+    .about-text {
+      font-size: 0.97rem;
+      line-height: 1.85;
+      color: var(--deep);
+      opacity: 0.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-divider {
+      width: 40px; height: 2px;
+      background: var(--warm);
+      margin: 2rem 0;
+    }
+
+    .about-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .about-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      font-size: 0.88rem;
+      color: var(--deep);
+      opacity: 0.75;
+      line-height: 1.5;
+    }
+
+    .about-detail svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--coral);
+    }
+
+    /* ── FEATURES STRIP ── */
+    .features {
+      background: var(--deep);
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .feature-item {
+      flex: 1;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      transition: background 0.25s;
+    }
+
+    .feature-item:last-child { border-right: none; }
+    .feature-item:hover { background: rgba(232,113,90,0.08); }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-desc {
+      font-size: 0.82rem;
+      color: var(--mist);
+      line-height: 1.6;
+      opacity: 0.8;
+    }
+
+    /* ── HOURS + CONTACT ── */
+    .info-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 380px;
+    }
+
+    .hours-panel {
+      background: var(--white);
+      padding: 5rem 4rem;
+      border-right: 1px solid rgba(200,185,170,0.3);
+    }
+
+    .hours-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 2rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--deep);
+      opacity: 0.75;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(200,185,170,0.2);
+    }
+
+    .hours-row .day { font-weight: 500; }
+    .hours-row .time { color: var(--coral); }
+
+    .contact-panel {
+      background: var(--coral);
+      padding: 5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-panel .section-label { color: rgba(255,255,255,0.7); }
+    .contact-panel .section-label::before { background: rgba(255,255,255,0.7); }
+    .contact-panel .section-title { color: #fff; }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .contact-item svg { flex-shrink: 0; margin-top: 2px; }
+
+    .contact-item a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .contact-item a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    footer span { color: var(--coral); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { gap: 1.4rem; }
+
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 6rem 2rem 3rem; }
+      .hero-right { min-height: 50vw; }
+
+      .about { grid-template-columns: 1fr; }
+      .about-visual { min-height: 300px; }
+      .about-content { padding: 3rem 2rem; }
+
+      .features { flex-direction: column; }
+      .feature-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+
+      .info-section { grid-template-columns: 1fr; }
+      .hours-panel, .contact-panel { padding: 3rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">Coral Bay <span>Bistro</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-tag">Pondicherry, India</p>
+      <h1>Where the sea<br>meets <em>good taste</em></h1>
+      <p class="hero-desc">
+        A relaxed beachside bistro nestled in the heart of White Town, serving fresh, thoughtfully crafted dishes inspired by the flavours of the Coromandel coast.
+      </p>
+      <a href="#contact" class="hero-cta">
+        Find Us
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="hero-right">
+      <!-- Gradient placeholder styled as a coastal scene -->
+      <div style="width:100%;height:100%;min-height:520px;background:linear-gradient(160deg,#f0e0c8 0%,#d4b896 30%,#9EB5B8 60%,#1C2B2D 100%);display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center;opacity:0.35;">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#1C2B2D" stroke-width="1">
+            <path d="M3 17c3-3 6-3 9 0s6 3 9 0"/>
+            <path d="M3 12c3-3 6-3 9 0s6 3 9 0"/>
+          </svg>
+        </div>
+      </div>
+      <svg class="wave-overlay" viewBox="0 0 80 800" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80,0 C50,200 80,400 50,600 C30,700 60,750 80,800 L0,800 L0,0 Z" fill="#FDFAF7"/>
+      </svg>
+      <div class="hero-badge">
+        <span>Est. White Town</span>
+        <p>Coral Bay Bistro</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-visual">
+      <div style="width:100%;height:100%;min-height:520px;background:linear-gradient(145deg,#C9A97A 0%,#E8715A 50%,#1C2B2D 100%);display:flex;align-items:center;justify-content:center;">
+        <svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.8">
+          <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+          <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+          <line x1="6" y1="1" x2="6" y2="4"/>
+          <line x1="10" y1="1" x2="10" y2="4"/>
+          <line x1="14" y1="1" x2="14" y2="4"/>
+        </svg>
+      </div>
+      <div class="accent-box">Fresh &amp; Local</div>
+    </div>
+
+    <div class="about-content reveal">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">A bistro born from<br><em>the heart of Pondi</em></h2>
+      <p class="about-text">
+        Coral Bay Bistro is a warm, unhurried space tucked along the charming lanes of White Town, Pondicherry. We believe great food is simple — honest ingredients, time-honoured techniques, and a generous spirit.
+      </p>
+      <p class="about-text">
+        From morning coffee to languid evening meals, every visit is an invitation to slow down, savour, and connect — with the people you love and the flavours of this beautiful coast.
+      </p>
+
+      <div class="about-divider"></div>
+
+      <div class="about-details">
+        <div class="about-detail">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>12 Beach View Street, White Town,<br>Pondicherry – 605001, India</span>
+        </div>
+        <div class="about-detail">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 6.29 6.29l1.62-1.62a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>+91 91567 28430</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <section class="features">
+    <div class="feature-item reveal">
+      <div class="feature-icon">🌊</div>
+      <p class="feature-title">Beachside Setting</p>
+      <p class="feature-desc">Dine with sea breezes and the calm of White Town's storied streets.</p>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-icon">🥗</div>
+      <p class="feature-title">Fresh Ingredients</p>
+      <p class="feature-desc">Locally sourced produce and coastal flavours in every dish.</p>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-icon">☕</div>
+      <p class="feature-title">All-Day Café</p>
+      <p class="feature-desc">From morning pour-overs to evening digestifs — we're here for it all.</p>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-icon">🕯️</div>
+      <p class="feature-title">Warm Ambience</p>
+      <p class="feature-desc">A relaxed space made for conversations that stretch into the evening.</p>
+    </div>
+  </section>
+
+  <!-- HOURS + CONTACT -->
+  <section class="info-section" id="hours">
+    <div class="hours-panel reveal">
+      <p class="section-label">Visit Us</p>
+      <h2 class="section-title">Opening<br><em>Hours</em></h2>
+      <div class="hours-grid">
+        <div class="hours-row">
+          <span class="day">Monday – Friday</span>
+          <span class="time">8:00 AM – 10:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Saturday</span>
+          <span class="time">8:00 AM – 11:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Sunday</span>
+          <span class="time">9:00 AM – 10:00 PM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-panel reveal" id="contact">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title" style="color:#fff;">Come say<br><em style="color:rgba(255,255,255,0.75);">hello</em></h2>
+      <div class="contact-items">
+        <div class="contact-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>12 Beach View Street, White Town,<br>Pondicherry, Puducherry – 605001, India</span>
+        </div>
+        <div class="contact-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 6.29 6.29l1.62-1.62a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <a href="tel:+919156728430">+91 91567 28430</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <span>Coral Bay Bistro</span> · White Town, Pondicherry · All rights reserved</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
